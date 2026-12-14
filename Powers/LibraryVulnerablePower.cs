@@ -14,7 +14,11 @@ public sealed class LibraryVulnerablePower : LibraryTurnsPowerModel//易损，�
 
     protected override CombatSide DecaySide => OppositeSideOf(Owner);
 
+#if STS2_0_115_0
+    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
+#else
     public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+#endif
     {
         // 与最终生命值结算的截断规则一致，未满一点的残余伤害不触发易损。
         if (Owner == target && decimal.Truncate(amount) > 0m)

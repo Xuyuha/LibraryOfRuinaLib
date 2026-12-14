@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从同一检出依次构建两个变体与稳定加载器，复制一份已经导出的 PCK。"""
+"""从同一检出依次构建各版本变体与稳定加载器，复制一份已经导出的 PCK。"""
 import argparse
 import hashlib
 import json
@@ -9,7 +9,7 @@ import struct
 import subprocess
 import tempfile
 
-TARGETS = ("0.107.1", "0.111.0", "0.113.1")
+TARGETS = ("0.107.1", "0.111.0", "0.113.1", "0.114.0", "0.115.0")
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--pck", type=Path, required=True, help="与当前源码资源对应的共享 PCK")

@@ -14,7 +14,11 @@ public sealed class LibraryBindingPower : LibraryTurnsPowerModel
     public override bool AllowNegative => true;
     protected override CombatSide DecaySide => OppositeSideOf(Owner);
 
+#if STS2_0_115_0
+	public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
+#else
 	public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+#endif
 	{
 		if (target != Owner)
 		{

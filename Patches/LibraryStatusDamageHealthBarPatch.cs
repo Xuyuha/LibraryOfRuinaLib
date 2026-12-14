@@ -383,6 +383,9 @@ internal static class LibraryStatusDamageHealthBar
             props,
             forecast.Dealer,
             forecast.CardSource,
+#if STS2_0_115_0
+            DamagePreviewTiming.Immediate,
+#endif
             HpLossHookPhase.BeforeOsty,
             out _);
         Creature hpLossTarget = Hook.ModifyUnblockedDamageTarget(
@@ -400,6 +403,9 @@ internal static class LibraryStatusDamageHealthBar
             props,
             forecast.Dealer,
             forecast.CardSource,
+#if STS2_0_115_0
+            DamagePreviewTiming.Immediate,
+#endif
             HpLossHookPhase.AfterOsty,
             out _);
 
@@ -425,6 +431,9 @@ internal static class LibraryStatusDamageHealthBar
             props,
             forecast.Dealer,
             forecast.CardSource,
+#if STS2_0_115_0
+            DamagePreviewTiming.Immediate,
+#endif
             HpLossHookPhase.AfterOsty,
             out _);
         return Math.Min(ToDamageInt(originalTargetHpLoss), remainingHp);
