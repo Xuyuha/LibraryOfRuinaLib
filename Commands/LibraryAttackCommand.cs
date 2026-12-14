@@ -386,7 +386,11 @@ public class LibraryAttackCommand : AttackCommand
 			AccessTools.FieldRefAccess<AttackCommand, ICombatState?>("_combatState");
 
 		public static readonly AccessTools.FieldRef<AttackCommand, Creature?> SingleTargetRef =
+#if STS2_0_115_0
+			AccessTools.FieldRefAccess<AttackCommand, Creature?>("<SingleTarget>k__BackingField");
+#else
 			AccessTools.FieldRefAccess<AttackCommand, Creature?>("_singleTarget");
+#endif
 
 		public static readonly AccessTools.FieldRef<AttackCommand, bool> SpawnVfxOnEachCreatureRef =
 			AccessTools.FieldRefAccess<AttackCommand, bool>("_spawnVfxOnEachCreature");
