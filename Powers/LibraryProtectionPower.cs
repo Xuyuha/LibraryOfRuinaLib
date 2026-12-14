@@ -13,7 +13,12 @@ public sealed class LibraryProtectionPower : LibraryTurnsPowerModel//保护，�
 
     protected override CombatSide DecaySide => Owner.IsPlayer ? OppositeSideOf(Owner) : Owner.Side;
 
-    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource){
+#if STS2_0_115_0
+    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
+#else
+    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+#endif
+    {
         if(Owner == target)
             return Math.Max(0m, amount - Amount);
         return amount;

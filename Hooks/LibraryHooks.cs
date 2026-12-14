@@ -979,7 +979,11 @@ public static class LibraryHooks
         foreach (var item in runState.IterateHookListeners(combatState))
         {
             var d = num;
+#if STS2_0_115_0
+            num = item.ModifyHpLostAfterOsty(target, num, props, dealer, cardSource, DamagePreviewTiming.None);
+#else
             num = item.ModifyHpLostAfterOsty(target, num, props, dealer, cardSource);
+#endif
             if(item is ILibraryAbstractModel libraryAbstractModel)    
                 num = libraryAbstractModel.ModifyHpLostAfterOsty(target, num, props, dealer, cardSource,type);
             if (decimal.Truncate(d) != decimal.Truncate(num))
@@ -990,7 +994,11 @@ public static class LibraryHooks
         foreach (var item2 in runState.IterateHookListeners(combatState))
         {
             var d2 = num;
+#if STS2_0_115_0
+            num = item2.ModifyHpLostAfterOstyLate(target, num, props, dealer, cardSource, DamagePreviewTiming.None);
+#else
             num = item2.ModifyHpLostAfterOstyLate(target, num, props, dealer, cardSource);
+#endif
             if(item2 is ILibraryAbstractModel libraryAbstractModel)    
                 num = libraryAbstractModel.ModifyHpLostAfterOstyLate(target, num, props, dealer, cardSource,type);
             if (decimal.Truncate(d2) != decimal.Truncate(num))
@@ -1026,7 +1034,11 @@ public static class LibraryHooks
         var list = new List<AbstractModel>();
         foreach (var item in runState.IterateHookListeners(combatState))
         {
+#if STS2_0_115_0
+            num = item.ModifyHpLostBeforeOsty(target, num, props, dealer, cardSource, DamagePreviewTiming.None);
+#else
             num = item.ModifyHpLostBeforeOsty(target, num, props, dealer, cardSource);
+#endif
             if(item is ILibraryAbstractModel libraryAbstractModel)    
                 num = libraryAbstractModel.ModifyHpLostBeforeOsty(target, num, props, dealer, cardSource,type);
             if (decimal.Truncate(d) != decimal.Truncate(num))
@@ -1037,7 +1049,11 @@ public static class LibraryHooks
         foreach (var item2 in runState.IterateHookListeners(combatState))
         {
             var d2 = num;
+#if STS2_0_115_0
+            num = item2.ModifyHpLostBeforeOstyLate(target, num, props, dealer, cardSource, DamagePreviewTiming.None);
+#else
             num = item2.ModifyHpLostBeforeOstyLate(target, num, props, dealer, cardSource);
+#endif
             if(item2 is ILibraryAbstractModel libraryAbstractModel)     
                 num = libraryAbstractModel.ModifyHpLostBeforeOstyLate(target, num, props, dealer, cardSource,type);
             if (decimal.Truncate(d2) != decimal.Truncate(num))

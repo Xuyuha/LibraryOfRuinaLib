@@ -53,6 +53,9 @@ try
     Expect(new Version(0,109,0), "0.107.1");
     Expect(new Version(0,111,0), "0.111.0");
     Expect(new Version(0,112,0), "0.111.0");
+    Expect(new Version(0,113,1), "0.113.1");
+    Expect(new Version(0,114,0), "0.114.0");
+    Expect(new Version(0,115,0), "0.115.0");
     Reject(() => Pick(null));
     string manifest = Path.Combine(temp, id.ToLowerInvariant() + "-variants.manifest");
     string original = File.ReadAllText(manifest);
@@ -62,8 +65,8 @@ try
         File.WriteAllText(manifest, parsed.ToJsonString()); Reject(() => Pick(new Version(0,111,0)));
     }
     File.WriteAllText(manifest,original);
-    // 两个真实变体都要通过加载前的元数据校验。
-    foreach (Version host in new[] { new Version(0,107,1), new Version(0,111,0) })
+    // 所有变体都要通过加载前的元数据校验。
+    foreach (Version host in new[] { new Version(0,107,1), new Version(0,111,0), new Version(0,113,1), new Version(0,114,0), new Version(0,115,0) })
     {
         validate.Invoke(null, [Candidate(host)]); checks++;
     }
